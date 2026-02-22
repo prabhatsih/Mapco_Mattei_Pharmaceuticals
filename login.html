@@ -6,11 +6,853 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - MAPCO Mattei Pharmaceuticals</title>
   <meta name="description" content="Login to your MAPCO account - Access your orders, wishlist, and account settings">
-  
+
   <!-- favicon -->
   <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/x-icon">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link re
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'inter': ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'dark-blue': '#2E5C8A',
+            'dark-green': '#388E3C',
+            'accent-teal': '#26A69A',
+            'light-green': '#66BB6A',
+            'primary-blue': '#3B6BA5',
+            'primary-green': '#4CAF50',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-inter bg-gradient-to-br from-blue-50 via-white to-blue-50">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 pr-6 md:pr-6 flex justify-between items-center">
+
+      <div class="flex items-center space-x-3 animate-fade-left">
+        <a href="./index.html">
+          <img src="./assets/img/Mapco_logo2.png" alt="Mapco_Logo"
+            class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto transition-all duration-300">
+        </a>
+      </div>
+
+      <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link">Products</a>
+        <a href="./contact.html" class="nav-link">Contact Us</a>
+        <a href="./about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="hidden md:flex space-x-5 text-gray-600">
+        <i class="fa fa-search cursor-pointer hover:text-blue-600 transition-colors text-lg"
+          data-tooltip="Search Products"></i>
+        <i class="fa fa-heart cursor-pointer hover:text-blue-600 transition-colors text-lg" data-tooltip="Wishlist"></i>
+
+        <!-- Account Dropdown -->
+        <div class="relative group">
+          <i class="fa fa-user cursor-pointer hover:text-blue-600 transition-colors text-lg" data-tooltip="Account"></i>
+
+          <!-- Dropdown Menu -->
+          <div
+            class="absolute right-0 top-full mt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div
+              class="bg-white border border-gray-100 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.12)] w-56 overflow-hidden">
+              <div class="p-4 border-b border-gray-100">
+                <p class="text-sm text-gray-500">Welcome to MAPCO</p>
+                <div class="flex gap-2 mt-3">
+                  <a class="flex-1 py-2.5 bg-primary-blue text-white text-sm font-semibold rounded-lg hover:bg-dark-blue transition-colors text-center"
+                    href="./login.html">Sign In</a>
+                </div>
+              </div>
+              <div class="p-2">
+                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                  href="./orders.html">
+                  <span>📦</span>My Orders
+                </a>
+                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                  href="./wishlist.html">
+                  <span>❤️</span>My Wishlist
+                </a>
+                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                  href="./account.html">
+                  <span>👤</span>My Account
+                </a>
+                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                  href="./track-order.html">
+                  <span>🚚</span>Track Order
+                </a>
+                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                  href="./settings.html">
+                  <span>⚙️</span>Settings
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i class="fa fa-cart-shopping cursor-pointer hover:text-blue-600 transition-colors text-lg"
+            data-tooltip="Shopping Cart"></i>
+          <span
+            class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </div>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-2xl text-gray-700 hover:text-blue-600 transition-colors">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-8 pb-4 bg-white border-t">
+      <a href="./index.html" class="nav-link-mobile">Home</a>
+      <a href="./products.html" class="nav-link-mobile">Products</a>
+      <a href="./contact.html" class="nav-link-mobile">Contact</a>
+      <a href="./about.html" class="nav-link-mobile">About Us</a>
+    </div>
+  </header>
+
+  <!-- LOGIN/SIGNUP SECTION -->
+  <section class="min-h-screen flex items-center justify-center p-4 py-20">
+    <div class="w-full max-w-5xl">
+
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-3 mb-4">
+          <div
+            class="w-14 h-14 bg-gradient-to-br from-primary-blue to-dark-blue rounded-2xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-pills text-white text-3xl"></i>
+          </div>
+          <div class="text-left">
+            <h1 class="text-2xl font-bold text-gray-900">MAPCO</h1>
+            <p class="text-sm text-primary-blue font-medium">Mattei Pharmaceuticals</p>
+          </div>
+        </div>
+        <p class="text-gray-500" id="headerText">Welcome back! Please select your login type</p>
+      </div>
+
+      <!-- Main Login/Signup Card -->
+      <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden">
+        <div class="grid lg:grid-cols-2">
+
+          <!-- Left Side - Login Type Selection -->
+          <div class="bg-gradient-to-br from-primary-blue to-dark-blue p-8 lg:p-12">
+            <h2 class="text-2xl font-bold text-white mb-8" id="leftTitle">Select Login Type</h2>
+            <div class="space-y-4" id="loginTypeButtons">
+
+              <!-- Customer Login Button -->
+              <button onclick="selectLoginType('customer')" id="customerBtn"
+                class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white shadow-xl">
+                <div
+                  class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary-blue to-dark-blue">
+                  <i class="fas fa-user text-white text-xl"></i>
+                </div>
+                <div class="text-left">
+                  <p class="font-semibold text-gray-900">Customer Login</p>
+                  <p class="text-sm text-gray-500">Access your account and orders</p>
+                </div>
+              </button>
+
+              <!-- Admin Login Button -->
+              <button onclick="selectLoginType('admin')" id="adminBtn"
+                class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white/10 hover:bg-white/20">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
+                  <i class="fas fa-shield text-white/80 text-xl"></i>
+                </div>
+                <div class="text-left">
+                  <p class="font-semibold text-white">Admin Login</p>
+                  <p class="text-sm text-white/70">Access admin dashboard</p>
+                </div>
+              </button>
+
+              <!-- Vendor Login Button -->
+              <button onclick="selectLoginType('vendor')" id="vendorBtn"
+                class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white/10 hover:bg-white/20">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
+                  <i class="fas fa-store text-white/80 text-xl"></i>
+                </div>
+                <div class="text-left">
+                  <p class="font-semibold text-white">Vendor Login</p>
+                  <p class="text-sm text-white/70">Manage your store</p>
+                </div>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Right Side - Login/Signup Form -->
+          <div class="p-8 lg:p-12">
+            <div class="mb-8">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 bg-blue-100 text-primary-blue">
+                <i class="fas fa-user text-sm"></i>
+                <span class="text-sm font-medium capitalize" id="loginTypeLabel">Customer Portal</span>
+              </div>
+              <h2 class="text-3xl font-bold text-gray-900" id="formTitle">Welcome Back</h2>
+              <p class="text-gray-500 mt-2" id="formSubtitle">Sign in to access your account</p>
+            </div>
+
+            <!-- Alert Message -->
+            <div
+              class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-xl flex items-center gap-2 text-primary-blue">
+              <i class="fas fa-circle-info text-lg"></i>
+              <span class="text-sm" id="alertMessage">Please login to access this page</span>
+            </div>
+
+            <!-- Login Form -->
+            <form class="space-y-5" id="loginForm" onsubmit="handleLogin(event)">
+
+              <!-- Name Field (Hidden by default, shown in signup) -->
+              <div id="nameField" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                <div class="relative">
+                  <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input placeholder="Enter your full name"
+                    class="w-full pl-12 pr-4 py-4 bg-gray-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-blue border-gray-200"
+                    type="text" name="name">
+                </div>
+              </div>
+
+              <!-- Email Field -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                <div class="relative">
+                  <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input placeholder="Enter your email"
+                    class="w-full pl-12 pr-4 py-4 bg-gray-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-blue border-gray-200"
+                    type="email" name="email" required>
+                </div>
+              </div>
+
+              <!-- Password Field -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <div class="relative">
+                  <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input placeholder="Enter your password"
+                    class="w-full pl-12 pr-12 py-4 bg-gray-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-blue border-gray-200"
+                    type="password" name="password" id="passwordField" required>
+                  <button type="button" onclick="togglePassword()"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-eye" id="eyeIcon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confirm Password Field (Hidden by default, shown in signup) -->
+              <div id="confirmPasswordField" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                <div class="relative">
+                  <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input placeholder="Confirm your password"
+                    class="w-full pl-12 pr-12 py-4 bg-gray-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-blue border-gray-200"
+                    type="password" name="confirmPassword" id="confirmPasswordField2">
+                  <button type="button" onclick="toggleConfirmPassword()"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-eye" id="eyeIcon2"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Remember Me & Forgot Password (Login only) -->
+              <div class="flex items-center justify-between" id="loginOptions">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input class="w-4 h-4 rounded border-gray-300 text-primary-blue focus:ring-primary-blue"
+                    type="checkbox" name="rememberMe">
+                  <span class="text-sm text-gray-600">Remember me</span>
+                </label>
+                <a href="#" class="text-sm text-primary-blue hover:text-dark-blue font-medium">Forgot Password?</a>
+              </div>
+
+              <!-- Terms & Conditions (Signup only) -->
+              <div class="hidden" id="signupOptions">
+                <label class="flex items-start gap-2 cursor-pointer">
+                  <input class="w-4 h-4 mt-1 rounded border-gray-300 text-primary-blue focus:ring-primary-blue"
+                    type="checkbox" name="terms">
+                  <span class="text-sm text-gray-600">I agree to the <a href="#"
+                      class="text-primary-blue hover:text-dark-blue font-medium">Terms & Conditions</a> and <a href="#"
+                      class="text-primary-blue hover:text-dark-blue font-medium">Privacy Policy</a></span>
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="submitBtn"
+                class="w-full py-4 bg-gradient-to-r from-primary-blue to-dark-blue text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                Sign In
+                <i class="fas fa-arrow-right"></i>
+              </button>
+
+              <!-- Demo Login Button (Login only) -->
+              <button type="button" id="demoBtn" onclick="demoLogin()"
+                class="w-full py-3 border border-gray-200 text-gray-600 font-semibold rounded-xl hover:bg-gray-50 transition-colors">
+                Try Demo Login
+              </button>
+
+            </form>
+
+            <!-- Toggle Link -->
+            <div class="mt-8 text-center">
+              <p class="text-gray-600" id="toggleText">Don't have an account?
+                <button onclick="toggleSignup()" id="toggleBtn"
+                  class="text-primary-blue hover:text-dark-blue font-semibold">Sign up</button>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 text-white">
+    <div class="hidden lg:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-5 gap-8 lg:gap-12">
+
+        <!-- Brand Column -->
+        <div class="col-span-1">
+          <a class="inline-block mb-6" href="./index.html">
+            <img src="./assets/img/Mapco_logo.png" alt="MAPCO Logo" class="h-12">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
+            GMP & ISO 9001:2015 Certified pharmaceutical company delivering quality healthcare solutions.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-blue-600 hover:text-white transition-all duration-300 hover:transform hover:-translate-y-1"
+              aria-label="Facebook">
+              <i class="fab fa-facebook-f text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-pink-600 hover:text-white transition-all duration-300 hover:transform hover:-translate-y-1"
+              aria-label="Instagram">
+              <i class="fab fa-instagram text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-sky-500 hover:text-white transition-all duration-300 hover:transform hover:-translate-y-1"
+              aria-label="Twitter">
+              <i class="fab fa-twitter text-lg"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-blue-700 hover:text-white transition-all duration-300 hover:transform hover:-translate-y-1"
+              aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold text-lg mb-5 relative inline-block">
+            Quick Links
+            <span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-green-500 rounded"></span>
+          </h4>
+          <ul class="space-y-3">
+            <li>
+              <a class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group"
+                href="./index.html">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Home
+              </a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group"
+                href="./products.html">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Products
+              </a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group"
+                href="./about.html">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                About Us
+              </a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group"
+                href="./contact.html">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Company Info -->
+        <div>
+          <h4 class="text-white font-semibold text-lg mb-5 relative inline-block">
+            Company Info
+            <span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-green-500 rounded"></span>
+          </h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="#"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                GMP Certified
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                ISO 9001:2015
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Govt. Registered
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Quality Assurance
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-white font-semibold text-lg mb-5 relative inline-block">
+            Legal
+            <span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-green-500 rounded"></span>
+          </h4>
+          <ul class="space-y-3">
+            <li>
+              <a href="./terms.html"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Terms & Conditions
+              </a>
+            </li>
+            <li>
+              <a href="./privacy.html"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="./disclaimer.html"
+                class="text-gray-400 hover:text-green-400 transition-colors duration-300 text-sm flex items-center gap-2 group">
+                <span
+                  class="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Disclaimer
+              </a>
+            </li>
+            <li class="text-gray-500 text-xs pt-2">
+              <span class="font-semibold">License:</span><br>U24800UP2020PTC139878
+            </li>
+            <li class="text-gray-500 text-xs">
+              <span class="font-semibold">GSTIN:</span><br>09ARIPSO171R1Z1
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Us -->
+        <div>
+          <h4 class="text-white font-semibold text-lg mb-5 relative inline-block">
+            Contact Us
+            <span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-green-500 rounded"></span>
+          </h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-gray-400 text-sm">
+              <span class="p-2 bg-white/5 rounded-lg text-green-400 mt-0.5 shrink-0">
+                <i class="fas fa-map-marker-alt text-base"></i>
+              </span>
+              <div>
+                <span class="text-white font-medium">MAPCO Pharmaceuticals</span>
+                <p class="text-gray-500 text-xs mt-1">430, Damodar Nagar<br>Kanpur, Uttar Pradesh<br>Pin Code: 208027
+                </p>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 text-gray-400 text-sm">
+              <span class="p-2 bg-white/5 rounded-lg text-green-400 shrink-0">
+                <i class="fas fa-phone text-base"></i>
+              </span>
+              <div class="flex flex-col">
+                <a href="tel:+919336110263" class="hover:text-green-400 transition-colors">+91-9336110263</a>
+                <a href="tel:+919336076001" class="hover:text-green-400 transition-colors text-xs">+91-9336076001</a>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 text-gray-400 text-sm">
+              <span class="p-2 bg-white/5 rounded-lg text-green-400 shrink-0">
+                <i class="fas fa-envelope text-base"></i>
+              </span>
+              <div class="flex flex-col">
+                <a href="mailto:mapcokanpur@gmail.com"
+                  class="hover:text-green-400 transition-colors">mapcokanpur@gmail.com</a>
+                <a href="tel:+918881888533" class="hover:text-green-400 transition-colors text-xs">Helpline:
+                  +91-8881888533</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="lg:hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Brand -->
+        <div>
+          <a class="inline-block mb-4" href="./index.html">
+            <img src="./assets/img/Mapco_logo.png" alt="MAPCO Logo" class="h-10">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">
+            GMP & ISO 9001:2015 Certified pharmaceutical company.
+          </p>
+          <div class="flex gap-3 mb-6">
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-blue-600 hover:text-white transition-all"
+              aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-pink-600 hover:text-white transition-all"
+              aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-sky-500 hover:text-white transition-all"
+              aria-label="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-gray-400 hover:bg-blue-700 hover:text-white transition-all"
+              aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold text-base mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a class="text-gray-400 hover:text-green-400 text-sm" href="./index.html">Home</a></li>
+            <li><a class="text-gray-400 hover:text-green-400 text-sm" href="./products.html">Products</a></li>
+            <li><a class="text-gray-400 hover:text-green-400 text-sm" href="./about.html">About Us</a></li>
+            <li><a class="text-gray-400 hover:text-green-400 text-sm" href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="md:col-span-2">
+          <h4 class="text-white font-semibold text-base mb-4">Contact Us</h4>
+          <div class="space-y-3 text-sm text-gray-400">
+            <p><i class="fas fa-map-marker-alt text-green-400 mr-2"></i>430, Damodar Nagar, Kanpur, UP - 208027</p>
+            <p><i class="fas fa-phone text-green-400 mr-2"></i>+91-9336110263, +91-9336076001</p>
+            <p><i class="fas fa-envelope text-green-400 mr-2"></i>mapcokanpur@gmail.com</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-700/50">
+      <div class="max-w-7xl mx-auto px-6 py-6 text-center">
+        <p class="text-gray-400 text-sm">© 2024 MAPCO Mattei Pharmaceuticals. All rights reserved. | The Mark of Quality
+          <i class="fas fa-heart text-green-500"></i>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    let currentLoginType = 'customer';
+    let isSignupMode = false;
+
+    // Toggle Password Visibility
+    function togglePassword() {
+      const passwordField = document.getElementById('passwordField');
+      const eyeIcon = document.getElementById('eyeIcon');
+
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordField.type = 'password';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }
+    }
+
+    // Toggle Confirm Password Visibility
+    function toggleConfirmPassword() {
+      const confirmPasswordField = document.getElementById('confirmPasswordField2');
+      const eyeIcon2 = document.getElementById('eyeIcon2');
+
+      if (confirmPasswordField.type === 'password') {
+        confirmPasswordField.type = 'text';
+        eyeIcon2.classList.remove('fa-eye');
+        eyeIcon2.classList.add('fa-eye-slash');
+      } else {
+        confirmPasswordField.type = 'password';
+        eyeIcon2.classList.remove('fa-eye-slash');
+        eyeIcon2.classList.add('fa-eye');
+      }
+    }
+
+    // Select Login Type
+    function selectLoginType(type) {
+      currentLoginType = type;
+      const label = document.getElementById('loginTypeLabel');
+
+      // Update label
+      label.textContent = type.charAt(0).toUpperCase() + type.slice(1) + ' Portal';
+
+      // Update button styles
+      const buttons = document.querySelectorAll('.login-type-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-white', 'shadow-xl');
+        btn.classList.add('bg-white/10', 'hover:bg-white/20');
+        btn.querySelector('p').classList.remove('text-gray-900');
+        btn.querySelector('p').classList.add('text-white');
+        btn.querySelectorAll('p')[1].classList.remove('text-gray-500');
+        btn.querySelectorAll('p')[1].classList.add('text-white/70');
+      });
+
+      // Highlight selected button
+      const selectedBtn = document.getElementById(type + 'Btn');
+      selectedBtn.classList.remove('bg-white/10', 'hover:bg-white/20');
+      selectedBtn.classList.add('bg-white', 'shadow-xl');
+      selectedBtn.querySelector('p').classList.remove('text-white');
+      selectedBtn.querySelector('p').classList.add('text-gray-900');
+      selectedBtn.querySelectorAll('p')[1].classList.remove('text-white/70');
+      selectedBtn.querySelectorAll('p')[1].classList.add('text-gray-500');
+    }
+
+    // Toggle between Login and Signup
+    function toggleSignup() {
+      isSignupMode = !isSignupMode;
+
+      const headerText = document.getElementById('headerText');
+      const leftTitle = document.getElementById('leftTitle');
+      const formTitle = document.getElementById('formTitle');
+      const formSubtitle = document.getElementById('formSubtitle');
+      const alertMessage = document.getElementById('alertMessage');
+      const submitBtn = document.getElementById('submitBtn');
+      const toggleText = document.getElementById('toggleText');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const demoBtn = document.getElementById('demoBtn');
+      const loginOptions = document.getElementById('loginOptions');
+      const signupOptions = document.getElementById('signupOptions');
+      const nameField = document.getElementById('nameField');
+      const confirmPasswordField = document.getElementById('confirmPasswordField');
+      const loginTypeButtons = document.getElementById('loginTypeButtons');
+
+      if (isSignupMode) {
+        // Switch to Signup Mode
+        headerText.textContent = 'Create your account to get started';
+        leftTitle.textContent = 'Join MAPCO Today';
+        formTitle.textContent = 'Create Account';
+        formSubtitle.textContent = 'Sign up to start your journey with us';
+        alertMessage.textContent = 'Please fill in all fields to create your account';
+        submitBtn.innerHTML = 'Sign Up <i class="fas fa-user-plus"></i>';
+        toggleText.innerHTML = 'Already have an account? ';
+        toggleBtn.textContent = 'Sign in';
+        demoBtn.classList.add('hidden');
+        loginOptions.classList.add('hidden');
+        signupOptions.classList.remove('hidden');
+        nameField.classList.remove('hidden');
+        confirmPasswordField.classList.remove('hidden');
+        loginTypeButtons.classList.add('hidden');
+        leftTitle.classList.add('text-center');
+
+        // Add signup benefits
+        loginTypeButtons.parentElement.innerHTML = `
+          <h2 class="text-2xl font-bold text-white mb-8 text-center">Join MAPCO Today</h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4 text-white">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20 shrink-0">
+                <i class="fas fa-check text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Easy Order Tracking</h3>
+                <p class="text-sm text-white/70">Track all your orders in one place</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 text-white">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20 shrink-0">
+                <i class="fas fa-heart text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Save Your Favorites</h3>
+                <p class="text-sm text-white/70">Create wishlists for quick reordering</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 text-white">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20 shrink-0">
+                <i class="fas fa-shipping-fast text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Fast Delivery</h3>
+                <p class="text-sm text-white/70">Get your medicines delivered quickly</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 text-white">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20 shrink-0">
+                <i class="fas fa-shield-alt text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold mb-1">Secure & Safe</h3>
+                <p class="text-sm text-white/70">Your data is protected with us</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Switch back to Login Mode
+        headerText.textContent = 'Welcome back! Please select your login type';
+        formTitle.textContent = 'Welcome Back';
+        formSubtitle.textContent = 'Sign in to access your account';
+        alertMessage.textContent = 'Please login to access this page';
+        submitBtn.innerHTML = 'Sign In <i class="fas fa-arrow-right"></i>';
+        toggleText.innerHTML = "Don't have an account? ";
+        toggleBtn.textContent = 'Sign up';
+        demoBtn.classList.remove('hidden');
+        loginOptions.classList.remove('hidden');
+        signupOptions.classList.add('hidden');
+        nameField.classList.add('hidden');
+        confirmPasswordField.classList.add('hidden');
+
+        // Restore login type buttons
+        loginTypeButtons.parentElement.innerHTML = `
+          <h2 class="text-2xl font-bold text-white mb-8" id="leftTitle">Select Login Type</h2>
+          <div class="space-y-4" id="loginTypeButtons">
+            
+            <!-- Customer Login Button -->
+            <button onclick="selectLoginType('customer')" id="customerBtn" class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white shadow-xl">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary-blue to-dark-blue">
+                <i class="fas fa-user text-white text-xl"></i>
+              </div>
+              <div class="text-left">
+                <p class="font-semibold text-gray-900">Customer Login</p>
+                <p class="text-sm text-gray-500">Access your account and orders</p>
+              </div>
+            </button>
+
+            <!-- Admin Login Button -->
+            <button onclick="selectLoginType('admin')" id="adminBtn" class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white/10 hover:bg-white/20">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
+                <i class="fas fa-shield text-white/80 text-xl"></i>
+              </div>
+              <div class="text-left">
+                <p class="font-semibold text-white">Admin Login</p>
+                <p class="text-sm text-white/70">Access admin dashboard</p>
+              </div>
+            </button>
+
+            <!-- Vendor Login Button -->
+            <button onclick="selectLoginType('vendor')" id="vendorBtn" class="login-type-btn w-full p-4 rounded-2xl transition-all duration-300 flex items-center gap-4 group bg-white/10 hover:bg-white/20">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
+                <i class="fas fa-store text-white/80 text-xl"></i>
+              </div>
+              <div class="text-left">
+                <p class="font-semibold text-white">Vendor Login</p>
+                <p class="text-sm text-white/70">Manage your store</p>
+              </div>
+            </button>
+
+          </div>
+        `;
+      }
+    }
+
+    // Handle Login/Signup
+    function handleLogin(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const email = formData.get('email');
+      const password = formData.get('password');
+
+      if (isSignupMode) {
+        const name = formData.get('name');
+        const confirmPassword = formData.get('confirmPassword');
+
+        if (password !== confirmPassword) {
+          alert('Passwords do not match!');
+          return;
+        }
+
+        console.log('Signup attempt:', {
+          name: name,
+          email: email
+        });
+
+        alert(`Account created successfully!\n\nName: ${name}\nEmail: ${email}\n\nThis is a demo. In production, this would create a new account.`);
+      } else {
+        console.log('Login attempt:', {
+          type: currentLoginType,
+          email: email
+        });
+
+        alert(`Login as ${currentLoginType} with email: ${email}\n\nThis is a demo. In production, this would authenticate the user.`);
+      }
+    }
+
+    // Demo Login
+    function demoLogin() {
+      alert(`Demo login as ${currentLoginType}\n\nEmail: demo@mapco.com\nPassword: demo123\n\nThis would redirect to the dashboard.`);
+    }
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+
+</body>
+
+</html>

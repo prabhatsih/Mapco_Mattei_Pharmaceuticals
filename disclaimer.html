@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer - MAPCO Mattei Pharmaceuticals</title>
+    <meta name="description" content="Disclaimer for MAPCO Mattei Pharmaceuticals">
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="./assets/img/favicon.png" type="image/x-icon">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-blue': '#2E5C8A',
+                        'dark-green': '#388E3C',
+                        'accent-teal': '#26A69A',
+                        'light-green': '#66BB6A',
+                        'primary-blue': '#3B6BA5',
+                        'primary-green': '#4CAF50',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-inter bg-white text-gray-800">
+
+    <!-- TOP BAR -->
+    <div
+        class="bg-gradient-to-r from-blue-600 to-teal-700 text-white text-sm text-center py-3 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
+        <div class="relative z-10 px-1">
+            🚚Free Shipping on Orders Above ₹999 | 24/7 Customer Support | Use Code: HEALTH10 for 10% Off
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 pr-6 md:pr-6 flex justify-between items-center">
+
+            <div class="flex items-center space-x-3 animate-fade-left">
+                <a href="./index.html">
+                    <img src="./assets/img/Mapco_logo2.png" alt="Mapco_Logo"
+                        class="h-10 sm:h-12 md:h-14 lg:h-16 w-auto transition-all duration-300">
+                </a>
+            </div>
+
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./products.html" class="nav-link">Products</a>
+                <a href="./contact.html" class="nav-link">Contact Us</a>
+                <a href="./about.html" class="nav-link">About Us</a>
+            </nav>
+
+            <div class="hidden md:flex space-x-5 text-gray-600">
+                <i class="fa fa-search cursor-pointer hover:text-blue-600 transition-colors text-lg"></i>
+                <i class="fa fa-heart cursor-pointer hover:text-blue-600 transition-colors text-lg"></i>
+
+                <!-- Account Dropdown -->
+                <div class="relative group">
+                    <i class="fa fa-user cursor-pointer hover:text-blue-600 transition-colors text-lg"></i>
+                    <div
+                        class="absolute right-0 top-full mt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <div
+                            class="bg-white border border-gray-100 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.12)] w-56 overflow-hidden">
+                            <div class="p-4 border-b border-gray-100">
+                                <p class="text-sm text-gray-500">Welcome to MAPCO</p>
+                                <div class="flex gap-2 mt-3">
+                                    <a class="flex-1 py-2.5 bg-primary-blue text-white text-sm font-semibold rounded-lg hover:bg-dark-blue transition-colors text-center"
+                                        href="./login.html">Sign In</a>
+                                </div>
+                            </div>
+                            <div class="p-2">
+                                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                                    href="./orders.html">
+                                    <span>📦</span>My Orders
+                                </a>
+                                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                                    href="./wishlist.html">
+                                    <span>❤️</span>My Wishlist
+                                </a>
+                                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                                    href="./account.html">
+                                    <span>👤</span>My Account
+                                </a>
+                                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                                    href="./track-order.html">
+                                    <span>🚚</span>Track Order
+                                </a>
+                                <a class="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-primary-blue rounded-lg transition-colors text-sm"
+                                    href="./settings.html">
+                                    <span>⚙️</span>Settings
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <i class="fa fa-cart-shopping cursor-pointer hover:text-blue-600 transition-colors text-lg"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </div>
+            </div>
+
+            <button id="menuBtn" class="md:hidden text-2xl text-gray-700 hover:text-blue-600 transition-colors">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-8 pb-4 bg-white border-t">
+            <a href="./index.html" class="nav-link-mobile">Home</a>
+            <a href="./products.html" class="nav-link-mobile">Products</a>
+            <a href="./contact.html" class="nav-link-mobile">Contact</a>
+            <a href="./about.html" class="nav-link-mobile">About Us</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="bg-gradient-to-br from-yellow-500 to-orange-600 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-white/10 rounded-full mb-6">
+                <i class="fas fa-exclamation-triangle text-4xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Disclaimer</h1>
+            <p class="text-xl text-yellow-100 max-w-2xl mx-auto">Important information about the use of our website and
+                products</p>
+            <p class="text-sm text-yellow-200 mt-4">Last Updated: January 2024</p>
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+
+                <!-- General Disclaimer -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">1</span>
+                        General Disclaimer
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        The information provided on the MAPCO Mattei Pharmaceuticals website is for general
+                        informational purposes only. While we strive to keep the information up to date and correct, we
+                        make no representations or warranties of any kind, express or implied, about the completeness,
+                        accuracy, reliability, suitability, or availability of the information, products, services, or
+                        related graphics contained on the website.
+                    </p>
+                </div>
+
+                <!-- Medical Disclaimer -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">2</span>
+                        Medical Disclaimer
+                    </h2>
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg mb-4">
+                        <p class="text-sm text-gray-700 font-semibold">
+                            <i class="fas fa-exclamation-circle text-red-500 mr-2"></i>
+                            IMPORTANT: The content on this website is not intended to be a substitute for professional
+                            medical advice, diagnosis, or treatment.
+                        </p>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Always seek the advice of your physician or other qualified health provider with any questions
+                        you may have regarding a medical condition. Never disregard professional medical advice or delay
+                        in seeking it because of something you have read on this website.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>All pharmaceutical products require proper prescription</li>
+                        <li>Use medications only under medical supervision</li>
+                        <li>Do not self-medicate based on website information</li>
+                        <li>Consult healthcare professionals for personalized advice</li>
+                    </ul>
+                </div>
+
+                <!-- Product Information -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">3</span>
+                        Product Information Disclaimer
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Product descriptions, images, and specifications are provided for informational purposes only.
+                        Actual products may vary slightly from the descriptions and images shown.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Product availability is subject to change</li>
+                        <li>Prices may vary without prior notice</li>
+                        <li>Product formulations may be updated by manufacturers</li>
+                        <li>Always check product labels and inserts before use</li>
+                    </ul>
+                </div>
+
+                <!-- External Links -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">4</span>
+                        External Links Disclaimer
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Our website may contain links to external websites that are not provided or maintained by MAPCO
+                        Mattei Pharmaceuticals. We have no control over the nature, content, and availability of those
+                        sites. The inclusion of any links does not necessarily imply a recommendation or endorse the
+                        views expressed within them.
+                    </p>
+                </div>
+
+                <!-- Liability Limitation -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">5</span>
+                        Limitation of Liability
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        In no event shall MAPCO Mattei Pharmaceuticals, nor any of its officers, directors, and
+                        employees, be liable for anything arising out of or in any way connected with your use of this
+                        website, whether such liability is under contract, tort, or otherwise. MAPCO Mattei
+                        Pharmaceuticals shall not be liable for any indirect, consequential, or special liability
+                        arising out of or in any way related to your use of this website.
+                    </p>
+                </div>
+
+                <!-- Professional Advice -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">6</span>
+                        Professional Advice Disclaimer
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        The website cannot and does not contain medical advice. The medical information is provided for
+                        general informational and educational purposes only and is not a substitute for professional
+                        advice. Accordingly, before taking any actions based upon such information, we encourage you to
+                        consult with the appropriate professionals.
+                    </p>
+                </div>
+
+                <!-- Regulatory Compliance -->
+                <div class="mb-10">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-yellow-500 text-white rounded-lg flex items-center justify-center text-sm">7</span>
+                        Regulatory Compliance
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        MAPCO Mattei Pharmaceuticals is GMP & ISO 9001:2015 certified and complies with all applicable
+                        pharmaceutical regulations in India. However:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Regulations may change without notice</li>
+                        <li>Users are responsible for compliance in their jurisdiction</li>
+                        <li>International orders may be subject to local regulations</li>
+                        <li>Prescription requirements vary by location</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-6 border border-yellow-100">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-envelope text-yellow-600"></i>
+                        Contact Us
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        If you have any questions about this Disclaimer, please contact us:
+                    </p>
+                    <div class="space-y-2 text-gray-700">
+                        <p><strong>MAPCO Mattei Pharmaceuticals Company</strong></p>
+                        <p><i class="fas fa-map-marker-alt text-yellow-600 mr-2"></i>430, Damodar Nagar, Kanpur, UP -
+                            208027</p>
+                        <p><i class="fas fa-phone text-yellow-600 mr-2"></i>+91-9336110263, +91-9336076001</p>
+                        <p><i class="fas fa-envelope text-yellow-600 mr-2"></i>mapcokanpur@gmail.com</p>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <p class="text-sm text-gray-600 mb-4">Related Documents:</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="./terms.html"
+                            class="text-yellow-600 hover:text-orange-600 font-medium text-sm flex items-center gap-2">
+                            <i class="fas fa-file-contract"></i>Terms & Conditions
+                        </a>
+                        <a href="./privacy.html"
+                            class="text-yellow-600 hover:text-orange-600 font-medium text-sm flex items-center gap-2">
+                            <i class="fas fa-shield-alt"></i>Privacy Policy
+                        </a>
+                        <a href="./contact.html"
+                            class="text-yellow-600 hover:text-orange-600 font-medium text-sm flex items-center gap-2">
+                            <i class="fas fa-phone"></i>Contact Us
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-6 text-center">
+            <p class="text-gray-400 text-sm">© 2024 MAPCO Mattei Pharmaceuticals. All rights reserved. | The Mark of
+                Quality
+                <i class="fas fa-heart text-green-500"></i>
+            </p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
